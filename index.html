@@ -2,21 +2,17 @@
 <html lang="bn">
 <head>
   <meta charset="UTF-8">
-  <!-- WebView ফিক্সড ভিউপোর্ট: জুম ও ডানে-বামে স্ক্রল বন্ধ -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <!-- গিটহাব আপডেট অটো পাওয়ার জন্য ক্যাশ প্রতিরোধ -->
+  <!-- জুম চালু রাখা হয়েছে (অ্যাক্সেসিবিলিটি); ডানে-বামে স্ক্রল CSS দিয়ে বন্ধ -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>স্বেচ্ছাসেবী পোর্টাল — মেধায়ন ফাউন্ডেশন</title>
+  <title>স্বেচ্ছাসেবী পোর্টাল — মেধায়ন ফাউন্ডেশন</title>
 
-  <!-- বাংলা ফন্ট ও আইকন -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <!-- লাইভ ক্যামেরা QR স্ক্যানার -->
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-  <!-- Firebase v9 Compat SDK (App + Realtime Database + Analytics) -->
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-analytics-compat.js"></script>
@@ -48,10 +44,8 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      touch-action: pan-y;
     }
 
-    /* লগইন স্ক্রিন */
     .login-screen {
       min-height: 100vh;
       display: flex;
@@ -83,7 +77,6 @@
       font-size: 28px;
     }
 
-    /* অ্যাপ শেল */
     .app-shell {
       max-width: 780px;
       margin: 0 auto;
@@ -92,7 +85,6 @@
       display: none;
     }
 
-    /* টপ বার */
     .top-bar {
       background: linear-gradient(135deg, #134e4a, #0f766e);
       color: #fff;
@@ -122,7 +114,6 @@
     }
     .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #34d399; display: inline-block; }
 
-    /* মূল কনটেন্ট */
     .main-area { padding: 14px; }
     .view-section { display: none; animation: fadeUp 0.2s ease; }
     .view-section.active { display: block; }
@@ -148,7 +139,6 @@
       gap: 8px;
     }
 
-    /* ভলান্টিয়ার আইডি ব্যানার */
     .vol-hero {
       background: linear-gradient(135deg, #0f766e, #065f46);
       color: #fff;
@@ -170,7 +160,6 @@
       margin-top: 4px;
     }
 
-    /* স্ট্যাটস গ্রিড */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -207,7 +196,6 @@
     .stat-num { font-size: 20px; font-weight: 700; line-height: 1.1; }
     .stat-lbl { font-size: 11.5px; color: var(--muted); }
 
-    /* সাব-ট্যাব */
     .sub-tabs {
       display: flex;
       background: #e2e8f0;
@@ -234,7 +222,6 @@
       box-shadow: 0 2px 6px rgba(0,0,0,0.08);
     }
 
-    /* ফর্ম */
     .form-group { margin-bottom: 11px; }
     .form-label { display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 4px; }
     .req { color: var(--danger); }
@@ -251,7 +238,6 @@
     .form-control:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15,118,110,0.14); }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-    /* বাটন */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -277,14 +263,12 @@
     .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    /* ব্যাজ */
     .badge { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 11px; font-weight: 600; }
     .badge-success { background: #dcfce7; color: #166534; }
     .badge-warning { background: #fef3c7; color: #92400e; }
     .badge-danger { background: #fee2e2; color: #991b1b; }
     .badge-info { background: #e0f2fe; color: #075985; }
 
-    /* QR স্ক্যানার বক্স */
     .qr-scanner-wrap {
       border: 2px dashed #0f766e;
       border-radius: 14px;
@@ -294,7 +278,6 @@
       display: none;
     }
 
-    /* এডমিট যাচাই কার্ড */
     .verify-card {
       border: 2px solid #059669;
       background: #f0fdf4;
@@ -320,7 +303,6 @@
       flex-shrink: 0;
     }
 
-    /* লিস্ট কার্ড */
     .list-item {
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -339,7 +321,6 @@
 
     .item-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
 
-    /* মার্কস এন্ট্রি রো */
     .mark-row {
       display: grid;
       grid-template-columns: 1.7fr 0.65fr 0.65fr 30px;
@@ -361,7 +342,6 @@
       margin: 10px 0;
     }
 
-    /* ফটো আপলোড */
     .photo-box {
       display: flex;
       align-items: center;
@@ -380,7 +360,6 @@
       flex-shrink: 0;
     }
 
-    /* বটম নেভ */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -414,7 +393,6 @@
     .nav-btn i { font-size: 17px; }
     .nav-btn.active { color: var(--primary); }
 
-    /* মোডাল */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -450,7 +428,6 @@
       background: #f1f5f9; font-size: 17px; cursor: pointer;
     }
 
-    /* টোস্ট */
     .toast {
       position: fixed;
       top: 16px;
@@ -492,10 +469,10 @@
   <div class="login-card">
     <div class="login-badge"><i class="fa-solid fa-hands-helping"></i></div>
     <h2 style="text-align:center; color:var(--primary-dark);">স্বেচ্ছাসেবী পোর্টাল</h2>
-    <p style="text-align:center; font-size:13px; color:var(--muted); margin-bottom:16px;">মেধায়ন ফাউন্ডেশন বৃত্তি পরীক্ষা সিস্টেম</p>
+    <p style="text-align:center; font-size:13px; color:var(--muted); margin-bottom:16px;">মেধায়ন ফাউন্ডেশন বৃত্তি পরীক্ষা সিস্টেম</p>
 
     <div class="info-box">
-      অ্যাডমিন প্যানেল থেকে তৈরি করা স্বেচ্ছাসেবীর <strong>মোবাইল নম্বর ও পাসওয়ার্ড</strong> দিয়ে লগইন করুন।
+      অ্যাডমিন প্যানেল থেকে তৈরি করা স্বেচ্ছাসেবীর <strong>মোবাইল নম্বর ও পাসওয়ার্ড</strong> দিয়ে লগইন করুন।
     </div>
 
     <form onsubmit="handleVolLogin(event)">
@@ -504,8 +481,8 @@
         <input type="tel" id="volLoginMobile" class="form-control" placeholder="01XXXXXXXXX" required>
       </div>
       <div class="form-group">
-        <label class="form-label">পাসওয়ার্ড</label>
-        <input type="password" id="volLoginPass" class="form-control" placeholder="পাসওয়ার্ড দিন" required>
+        <label class="form-label">পাসওয়ার্ড</label>
+        <input type="password" id="volLoginPass" class="form-control" placeholder="পাসওয়ার্ড দিন" required>
       </div>
       <button type="submit" class="btn btn-primary btn-block" id="btnVolLogin">
         <i class="fa-solid fa-right-to-bracket"></i> লগইন করুন
@@ -519,7 +496,7 @@
   <header class="top-bar">
     <div>
       <div class="top-title"><i class="fa-solid fa-people-carry-box"></i> স্বেচ্ছাসেবী টিম</div>
-      <div class="top-sub" id="topExamSubtitle">মেধায়ন ফাউন্ডেশন</div>
+      <div class="top-sub" id="topExamSubtitle">মেধায়ন ফাউন্ডেশন</div>
     </div>
     <div style="display:flex; align-items:center; gap:8px;">
       <span id="connStatusBadge" class="live-pill"><span class="live-dot"></span> লাইভ</span>
@@ -531,11 +508,11 @@
 
   <main class="main-area">
 
-    <!-- ================= ভিউ ১: হোম ও ড্যাশবোর্ড ================= -->
+    <!-- ভিউ ১: হোম -->
     <section id="view-home" class="view-section active">
       <div class="vol-hero">
         <div style="min-width:0;">
-          <div style="font-size:12px; color:#ccfbf1;">স্বাগতম, দায়িত্বশীল স্বেচ্ছাসেবী</div>
+          <div style="font-size:12px; color:#ccfbf1;">স্বাগতম, দায়িত্বশীল স্বেচ্ছাসেবী</div>
           <h2 id="heroVolName" style="font-size:18px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">--</h2>
           <span class="vol-chip" id="heroVolMeta">--</span>
         </div>
@@ -544,7 +521,6 @@
         </div>
       </div>
 
-      <!-- রিয়েল-টাইম পরিসংখ্যান -->
       <div class="stats-grid">
         <div class="stat-card">
           <div class="stat-icon si-blue"><i class="fa-solid fa-users"></i></div>
@@ -576,9 +552,8 @@
         </div>
       </div>
 
-      <!-- দ্রুত কাজের মেনু -->
       <div class="card">
-        <div class="card-title"><span><i class="fa-solid fa-bolt"></i> দ্রুত দায়িত্ব পালন</span></div>
+        <div class="card-title"><span><i class="fa-solid fa-bolt"></i> দ্রুত দায়িত্ব পালন</span></div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
           <button class="btn btn-primary" onclick="switchView('hall')">
             <i class="fa-solid fa-qrcode"></i> QR স্ক্যান ও হাজিরা
@@ -598,14 +573,14 @@
       <div class="card">
         <div class="card-title"><span><i class="fa-solid fa-circle-info"></i> স্বেচ্ছাসেবী নির্দেশিকা</span></div>
         <ul style="padding-left:18px; font-size:13px; color:#334155; display:grid; gap:6px;">
-          <li>পরীক্ষার দিন কেন্দ্রের গেটে <strong>এডমিট কার্ডের QR স্ক্যান</strong> করে শিক্ষার্থীর ছবি ও রোল মিলিয়ে <strong>উপস্থিত (Present)</strong> দিন।</li>
-          <li>উত্তরপত্র মূল্যায়ন শেষে <strong>খাতা দেখা</strong> ট্যাব থেকে রোল অনুযায়ী বিষয়ভিত্তিক নম্বর ইনপুট দিন। অ্যাডমিন যাচাই করে পাবলিশ করলেই মার্কশিট ও সার্টিফিকেট চালু হবে।</li>
+          <li>পরীক্ষার দিন কেন্দ্রের গেটে <strong>এডমিট কার্ডের QR স্ক্যান</strong> করে শিক্ষার্থীর ছবি ও রোল মিলিয়ে <strong>উপস্থিত (Present)</strong> দিন।</li>
+          <li>উত্তরপত্র মূল্যায়ন শেষে <strong>খাতা দেখা</strong> ট্যাব থেকে রোল অনুযায়ী বিষয়ভিত্তিক নম্বর ইনপুট দিন। অ্যাডমিন যাচাই করে পাবলিশ করলেই মার্কশিট ও সার্টিফিকেট চালু হবে।</li>
           <li>স্মার্টফোন নেই এমন শিক্ষার্থীদের <strong>নিবন্ধন ও ফি সংগ্রহ</strong> ট্যাব থেকে ImgBB-তে ছবি আপলোডসহ সরাসরি নিবন্ধন ও রশিদ তৈরি করে দিন।</li>
         </ul>
       </div>
     </section>
 
-    <!-- ================= ভিউ ২: পরীক্ষা গ্রহণ — QR স্ক্যান, এডমিট যাচাই ও হাজিরা ================= -->
+    <!-- ভিউ ২: QR স্ক্যান ও হাজিরা -->
     <section id="view-hall" class="view-section">
       <div class="card">
         <div class="card-title">
@@ -614,7 +589,7 @@
 
         <div style="display:flex; gap:8px; margin-bottom:10px;">
           <button class="btn btn-primary btn-block" id="btnStartScan" onclick="startQrScanner()">
-            <i class="fa-solid fa-camera"></i> ক্যামেরা দিয়ে QR স্ক্যান করুন
+            <i class="fa-solid fa-camera"></i> ক্যামেরা দিয়ে QR স্ক্যান করুন
           </button>
           <button class="btn btn-danger" id="btnStopScan" style="display:none;" onclick="stopQrScanner()">
             <i class="fa-solid fa-stop"></i> বন্ধ
@@ -632,7 +607,6 @@
         <div id="hallVerifyResult"></div>
       </div>
 
-      <!-- কেন্দ্রের পরীক্ষার্থী হাজিরা শিট -->
       <div class="card">
         <div class="card-title">
           <span><i class="fa-solid fa-clipboard-user"></i> পরীক্ষার্থী হাজিরা শিট</span>
@@ -643,7 +617,7 @@
         <div class="form-row" style="margin-bottom:10px;">
           <select id="hallClassFilter" class="form-control" onchange="renderHallList()">
             <option value="ALL">সকল শ্রেণি</option>
-            <option value="৩য় শ্রেণি">৩য় শ্রেণি</option>
+            <option value="৩য় শ্রেণি">৩য় শ্রেণি</option>
             <option value="৪র্থ শ্রেণি">৪র্থ শ্রেণি</option>
             <option value="৫ম শ্রেণি">৫ম শ্রেণি</option>
             <option value="৬ষ্ঠ শ্রেণি">৬ষ্ঠ শ্রেণি</option>
@@ -663,19 +637,19 @@
       </div>
     </section>
 
-    <!-- ================= ভিউ ৩: কাগজ দেখা ও নাম্বার ইনপুট ================= -->
+    <!-- ভিউ ৩: খাতা দেখা -->
     <section id="view-marks" class="view-section">
       <div class="card">
         <div class="card-title">
-          <span><i class="fa-solid fa-pen-to-square"></i> খাতা মূল্যায়ন ও নাম্বার ইনপুট</span>
+          <span><i class="fa-solid fa-pen-to-square"></i> খাতা মূল্যায়ন ও নাম্বার ইনপুট</span>
         </div>
         <div class="info-box" style="margin-bottom:10px;">
-          খাতার নম্বর সেভ করলে তা সাথে সাথে অ্যাডমিন প্যানেলে চলে যাবে। অ্যাডমিন চূড়ান্ত যাচাই করে ফলাফল পাবলিশ করলে নম্বর লক হয়ে যাবে।
+          খাতার নম্বর সেভ করলে তা সাথে সাথে অ্যাডমিন প্যানেলে চলে যাবে। অ্যাডমিন চূড়ান্ত যাচাই করে ফলাফল পাবলিশ করলে নম্বর লক হয়ে যাবে।
         </div>
         <div class="form-row" style="margin-bottom:10px;">
           <select id="marksClassFilter" class="form-control" onchange="renderMarksList()">
             <option value="ALL">সকল শ্রেণি</option>
-            <option value="৩য় শ্রেণি">৩য় শ্রেণি</option>
+            <option value="৩য় শ্রেণি">৩য় শ্রেণি</option>
             <option value="৪র্থ শ্রেণি">৪র্থ শ্রেণি</option>
             <option value="৫ম শ্রেণি">৫ম শ্রেণি</option>
             <option value="৬ষ্ঠ শ্রেণি">৬ষ্ঠ শ্রেণি</option>
@@ -696,7 +670,7 @@
       <div id="marksCandidatesBox"></div>
     </section>
 
-    <!-- ================= ভিউ ৪: শিক্ষার্থী নিবন্ধন ও নগদ ফি কালেকশন ================= -->
+    <!-- ভিউ ৪: নিবন্ধন ও ফি -->
     <section id="view-assist" class="view-section">
       <div class="sub-tabs">
         <button class="sub-tab-btn active" id="atab-new" onclick="switchAssistTab('new')">নতুন নিবন্ধন</button>
@@ -704,7 +678,6 @@
         <button class="sub-tab-btn" id="atab-cash" onclick="switchAssistTab('cash')">আমার ফি হিসাব</button>
       </div>
 
-      <!-- সাব-ট্যাব ১: মাঠপর্যায়ে নতুন শিক্ষার্থী নিবন্ধন (ImgBB আপলোড) -->
       <div id="apanel-new">
         <div class="card">
           <div class="card-title"><span><i class="fa-solid fa-user-plus"></i> শিক্ষার্থীর পক্ষে নিবন্ধন করুন</span></div>
@@ -724,7 +697,7 @@
             <div class="form-row">
               <div class="form-group">
                 <label class="form-label">জন্ম নিবন্ধন নম্বর <span class="req">*</span></label>
-                <input type="number" id="aBirthReg" class="form-control" required>
+                <input type="text" inputmode="numeric" id="aBirthReg" class="form-control" required>
               </div>
               <div class="form-group">
                 <label class="form-label">মোবাইল নম্বর <span class="req">*</span></label>
@@ -732,7 +705,7 @@
               </div>
             </div>
             <div class="form-group">
-              <label class="form-label">বিদ্যালয়ের নাম <span class="req">*</span></label>
+              <label class="form-label">বিদ্যালয়ের নাম <span class="req">*</span></label>
               <input type="text" id="aSchool" class="form-control" required>
             </div>
             <div class="form-row">
@@ -753,7 +726,7 @@
               </div>
               <div class="form-group">
                 <label class="form-label">পিতার NID <span class="req">*</span></label>
-                <input type="number" id="aFatherNid" class="form-control" required>
+                <input type="text" inputmode="numeric" id="aFatherNid" class="form-control" required>
               </div>
             </div>
             <div class="form-row">
@@ -763,7 +736,7 @@
               </div>
               <div class="form-group">
                 <label class="form-label">মাতার NID <span class="req">*</span></label>
-                <input type="number" id="aMotherNid" class="form-control" required>
+                <input type="text" inputmode="numeric" id="aMotherNid" class="form-control" required>
               </div>
             </div>
             <div class="form-group">
@@ -771,18 +744,18 @@
               <input type="text" id="aAddress" class="form-control" required>
             </div>
             <div class="form-group">
-              <label class="form-label">অস্থায়ী পাসওয়ার্ড (শিক্ষার্থীকে জানিয়ে দেবেন) <span class="req">*</span></label>
+              <label class="form-label">অস্থায়ী পাসওয়ার্ড (শিক্ষার্থীকে জানিয়ে দেবেন) <span class="req">*</span></label>
               <input type="text" id="aPass" class="form-control" value="123456" minlength="6" required>
             </div>
 
             <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:10px; margin-bottom:12px;">
               <label style="display:flex; align-items:center; gap:8px; font-weight:600; font-size:13px; color:#92400e;">
                 <input type="checkbox" id="aAlsoApply" checked onchange="document.getElementById('aApplyClassWrap').style.display=this.checked?'block':'none'">
-                সাথে সাথেই চলমান বৃত্তি পরীক্ষায় আবেদন ও নগদ ফি গ্রহণ করুন
+                সাথে সাথেই চলমান বৃত্তি পরীক্ষায় আবেদন ও নগদ ফি গ্রহণ করুন
               </label>
               <div id="aApplyClassWrap" style="margin-top:8px;">
                 <select id="aApplyClass" class="form-control">
-                  <option value="৩য় শ্রেণি">৩য় শ্রেণি</option>
+                  <option value="৩য় শ্রেণি">৩য় শ্রেণি</option>
                   <option value="৪র্থ শ্রেণি">৪র্থ শ্রেণি</option>
                   <option value="৫ম শ্রেণি" selected>৫ম শ্রেণি</option>
                   <option value="৬ষ্ঠ শ্রেণি">৬ষ্ঠ শ্রেণি</option>
@@ -801,7 +774,6 @@
         </div>
       </div>
 
-      <!-- সাব-ট্যাব ২: নিবন্ধিত শিক্ষার্থীর পরীক্ষার আবেদন ও ফি গ্রহণ -->
       <div id="apanel-apply" style="display:none;">
         <div class="card">
           <div class="card-title"><span><i class="fa-solid fa-magnifying-glass"></i> নিবন্ধিত শিক্ষার্থী খুঁজুন</span></div>
@@ -813,20 +785,19 @@
         </div>
       </div>
 
-      <!-- সাব-ট্যাব ৩: আমার সংগৃহীত ফি-এর হিসাব -->
       <div id="apanel-cash" style="display:none;">
         <div class="card">
           <div class="card-title">
             <span><i class="fa-solid fa-receipt"></i> আমার সংগৃহীত নগদ ফি তালিকা</span>
             <span class="badge badge-success" id="cashSummaryBadge">মোট: ৳০</span>
           </div>
-          <p class="text-muted" style="margin-bottom:10px;">ফাউন্ডেশন অফিসে হিসাব জমা দেওয়ার জন্য এই তালিকাটি লাইভ সংরক্ষিত থাকবে।</p>
+          <p class="text-muted" style="margin-bottom:10px;">ফাউন্ডেশন অফিসে হিসাব জমা দেওয়ার জন্য এই তালিকাটি লাইভ সংরক্ষিত থাকবে।</p>
           <div id="myCashLedgerBox"></div>
         </div>
       </div>
     </section>
 
-    <!-- ================= ভিউ ৫: কেন্দ্রের রিপোর্ট ও অ্যাডমিন সহায়তা ================= -->
+    <!-- ভিউ ৫: রিপোর্ট -->
     <section id="view-reports" class="view-section">
       <div class="card">
         <div class="card-title"><span><i class="fa-solid fa-bullhorn"></i> অ্যাডমিনের কাছে কেন্দ্রের রিপোর্ট পাঠান</span></div>
@@ -837,7 +808,7 @@
               <option value="কেন্দ্র ও আসন ব্যবস্থাপনা">কেন্দ্র ও আসন ব্যবস্থাপনা</option>
               <option value="প্রশ্নপত্র / উত্তরপত্র সংক্রান্ত">প্রশ্নপত্র / উত্তরপত্র সংক্রান্ত</option>
               <option value="শিক্ষার্থীর তথ্যে অসঙ্গতি">শিক্ষার্থীর তথ্যে অসঙ্গতি</option>
-              <option value="শৃঙ্খলা ও জরুরি সহায়তা">শৃঙ্খলা ও জরুরি সহায়তা</option>
+              <option value="শৃঙ্খলা ও জরুরি সহায়তা">শৃঙ্খলা ও জরুরি সহায়তা</option>
               <option value="অন্যান্য সহযোগিতা">অন্যান্য সহযোগিতা</option>
             </select>
           </div>
@@ -845,7 +816,7 @@
             <label class="form-label">বিস্তারিত বিবরণ</label>
             <textarea id="repMsg" rows="3" class="form-control" placeholder="রোল নম্বর, কেন্দ্রের নাম বা সমস্যার বিস্তারিত লিখুন..." required></textarea>
           </div>
-          <button type="submit" class="btn btn-primary btn-block">
+          <button type="submit" class="btn btn-primary btn-block" id="btnSendReport">
             <i class="fa-solid fa-paper-plane"></i> লাইভ রিপোর্ট পাঠান
           </button>
         </form>
@@ -859,7 +830,6 @@
 
   </main>
 
-  <!-- বটম নেভিগেশন -->
   <nav class="bottom-nav">
     <button class="nav-btn active" id="nav-home" onclick="switchView('home')">
       <i class="fa-solid fa-house"></i><span>হোম</span>
@@ -879,7 +849,7 @@
   </nav>
 </div>
 
-<!-- ================= মোডাল: খাতার নাম্বার ইনপুট ================= -->
+<!-- মোডাল: খাতার নাম্বার ইনপুট -->
 <div class="modal-overlay" id="marksModal">
   <div class="modal-box">
     <div class="modal-header">
@@ -894,11 +864,11 @@
       <input type="hidden" id="mmAppId">
 
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-        <label class="form-label" style="margin:0;">বিষয়ভিত্তিক প্রাপ্ত নম্বর</label>
-        <button type="button" class="btn btn-soft btn-sm" onclick="addMarkRow()">+ বিষয় যোগ</button>
+        <label class="form-label" style="margin:0;">বিষয়ভিত্তিক প্রাপ্ত নম্বর</label>
+        <button type="button" class="btn btn-soft btn-sm" onclick="addMarkRow()">+ বিষয় যোগ</button>
       </div>
       <div style="display:grid; grid-template-columns:1.7fr 0.65fr 0.65fr 30px; gap:6px; font-size:11px; color:var(--muted); margin-bottom:4px;">
-        <span>বিষয়ের নাম</span><span>পূর্ণমান</span><span>প্রাপ্ত</span><span></span>
+        <span>বিষয়ের নাম</span><span>পূর্ণমান</span><span>প্রাপ্ত</span><span></span>
       </div>
       <div id="mmRowsContainer"></div>
 
@@ -921,15 +891,14 @@
 
 <script>
 /* ============================================================================
-   ১. লাইভ Firebase Realtime Database ও ImgBB API কনফিগারেশন
+   ১. কনফিগারেশন
 ============================================================================ */
 const CONFIG = {
-  APP_VERSION: "2.0.0", // গিটহাবে আপডেট করলে ভার্সন বাড়িয়ে দেবেন (যেমন: 2.0.1)
+  APP_VERSION: "2.0.1", // গিটহাবে আপডেট করলে ভার্সন বাড়িয়ে version.json-এও একই ভার্সন দিন
   IMGBB_API_KEY: "7d1608391bb68a853b250d2341e5ceda",
   FIREBASE_CONFIG: {
     apiKey: "AIzaSyD-UoTyoiOc6pBiGnt4f6eYnrhuHER00kQ",
     authDomain: "medhayan-foundation.firebaseapp.com",
-    // নোট: সিঙ্গাপুর সার্ভার হলে Firebase Console থেকে কপি করা আসল databaseURL এখানে বসাবেন
     databaseURL: "https://medhayan-foundation-default-rtdb.firebaseio.com",
     projectId: "medhayan-foundation",
     storageBucket: "medhayan-foundation.firebasestorage.app",
@@ -940,33 +909,36 @@ const CONFIG = {
 };
 
 /* ============================================================================
-   ২. গিটহাব অটো-আপডেট ও ক্যাশ-বাস্টিং সিস্টেম
+   ২. অটো-আপডেট (রিডাইরেক্ট লুপ প্রতিরোধসহ)
+   একই ট্যাবে সর্বোচ্চ একবার রিলোড হবে।
 ============================================================================ */
 (function checkVolAutoUpdate() {
-  const saved = localStorage.getItem('mf_vol_version');
-  if (saved && saved !== CONFIG.APP_VERSION) {
-    localStorage.setItem('mf_vol_version', CONFIG.APP_VERSION);
+  function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function reloadOnce() {
+    try {
+      if (sessionStorage.getItem('mf_vol_reloaded') === '1') return;
+      sessionStorage.setItem('mf_vol_reloaded', '1');
+    } catch (e) { return; }
     const url = new URL(window.location.href);
     url.searchParams.set('v', Date.now());
     window.location.replace(url.toString());
-    return;
   }
-  localStorage.setItem('mf_vol_version', CONFIG.APP_VERSION);
+
+  const saved = safeGet('mf_vol_version');
+  safeSet('mf_vol_version', CONFIG.APP_VERSION);
+  if (saved && saved !== CONFIG.APP_VERSION) { reloadOnce(); return; }
 
   fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
     .then(r => r.ok ? r.json() : null)
     .then(data => {
-      if (data && data.version && data.version !== CONFIG.APP_VERSION) {
-        const url = new URL(window.location.href);
-        url.searchParams.set('v', Date.now());
-        window.location.replace(url.toString());
-      }
+      if (data && data.version && data.version !== CONFIG.APP_VERSION) reloadOnce();
     })
     .catch(() => {});
 })();
 
 /* ============================================================================
-   ৩. Firebase ইনিশিয়ালাইজেশন ও কানেকশন মনিটর
+   ৩. Firebase
 ============================================================================ */
 firebase.initializeApp(CONFIG.FIREBASE_CONFIG);
 try { firebase.analytics(); } catch (e) {}
@@ -990,6 +962,12 @@ function toBnNum(val) {
   return String(val ?? '').replace(/\d/g, d => bn[d]);
 }
 
+// বাংলা ডিজিট → ইংরেজি ডিজিট (মোবাইল/নম্বর ইনপুটের জন্য)
+function toEnNum(val) {
+  const bn = '০১২৩৪৫৬৭৮৯';
+  return String(val ?? '').replace(/[০-৯]/g, d => bn.indexOf(d));
+}
+
 async function dbGet(path) {
   const snap = await fbDb.ref(path).once('value');
   return snap.val();
@@ -1001,8 +979,24 @@ async function dbUpdate(updates) {
   await fbDb.ref().update(updates);
 }
 
+// ইউনিক আইডি জেনারেটর (Math.random-এর সংঘর্ষ এড়াতে টাইমস্ট্যাম্পসহ)
+function uniqueSuffix() {
+  return Date.now().toString(36).toUpperCase() + Math.floor(Math.random() * 1296).toString(36).toUpperCase().padStart(2, '0');
+}
+
+// ইনডেক্স "দখল" করা — একই সময়ে দুজন একই নম্বর নিবন্ধন করলে একজনই সফল হবে
+async function claimIndex(path, value) {
+  const res = await fbDb.ref(path).transaction(cur => (cur === null ? value : undefined));
+  return res.committed;
+}
+async function releaseIndex(path, value) {
+  try {
+    await fbDb.ref(path).transaction(cur => (cur === value ? null : undefined));
+  } catch (e) {}
+}
+
 /* ============================================================================
-   ৪. ImgBB API ইমেজ আপলোড (অটো কম্প্রেশন সহ)
+   ৪. ImgBB আপলোড
 ============================================================================ */
 function compressImage(file, maxSize = 450) {
   return new Promise((resolve, reject) => {
@@ -1018,10 +1012,10 @@ function compressImage(file, maxSize = 450) {
         c.getContext('2d').drawImage(img, 0, 0, w, h);
         resolve(c.toDataURL('image/jpeg', 0.82));
       };
-      img.onerror = () => reject(new Error('ছবি প্রসেস করা যায়নি'));
+      img.onerror = () => reject(new Error('ছবি প্রসেস করা যায়নি'));
       img.src = e.target.result;
     };
-    r.onerror = () => reject(new Error('ফাইল পড়া যায়নি'));
+    r.onerror = () => reject(new Error('ফাইল পড়া যায়নি'));
     r.readAsDataURL(file);
   });
 }
@@ -1039,30 +1033,30 @@ async function uploadToImgBB(file) {
   if (json && json.success && json.data) {
     return json.data.display_url || json.data.url;
   }
-  throw new Error('ImgBB-তে ছবি আপলোড ব্যর্থ হয়েছে, ইন্টারনেট চেক করে আবার চেষ্টা করুন');
+  throw new Error('ImgBB-তে ছবি আপলোড ব্যর্থ হয়েছে, ইন্টারনেট চেক করে আবার চেষ্টা করুন');
 }
 
 /* ============================================================================
-   ৫. জেলা ও উপজেলা তালিকা
+   ৫. জেলা ও উপজেলা
 ============================================================================ */
 const BD_DISTRICTS = [
-  "ঢাকা","চট্টগ্রাম","কক্সবাজার","কুমিল্লা","চাঁদপুর","ব্রাহ্মণবাড়িয়া","নোয়াখালী","ফেনী","লক্ষ্মীপুর","রাঙামাটি","বান্দরবান","খাগড়াছড়ি",
-  "গাজীপুর","নারায়ণগঞ্জ","নরসিংদী","মুন্সীগঞ্জ","মানিকগঞ্জ","টাঙ্গাইল","কিশোরগঞ্জ","ফরিদপুর","গোপালগঞ্জ","মাদারীপুর","রাজবাড়ী","শরীয়তপুর",
-  "রাজশাহী","বগুড়া","পাবনা","সিরাজগঞ্জ","নাটোর","নওগাঁ","চাঁপাইনবাবগঞ্জ","জয়পুরহাট",
-  "খুলনা","যশোর","সাতক্ষীরা","বাগেরহাট","ঝিনাইদহ","কুষ্টিয়া","চুয়াডাঙ্গা","মাগুরা","মেহেরপুর","নড়াইল",
-  "বরিশাল","পটুয়াখালী","ভোলা","পিরোজপুর","বরগুনা","ঝালকাঠি",
+  "ঢাকা","চট্টগ্রাম","কক্সবাজার","কুমিল্লা","চাঁদপুর","ব্রাহ্মণবাড়িয়া","নোয়াখালী","ফেনী","লক্ষ্মীপুর","রাঙামাটি","বান্দরবান","খাগড়াছড়ি",
+  "গাজীপুর","নারায়ণগঞ্জ","নরসিংদী","মুন্সীগঞ্জ","মানিকগঞ্জ","টাঙ্গাইল","কিশোরগঞ্জ","ফরিদপুর","গোপালগঞ্জ","মাদারীপুর","রাজবাড়ী","শরীয়তপুর",
+  "রাজশাহী","বগুড়া","পাবনা","সিরাজগঞ্জ","নাটোর","নওগাঁ","চাঁপাইনবাবগঞ্জ","জয়পুরহাট",
+  "খুলনা","যশোর","সাতক্ষীরা","বাগেরহাট","ঝিনাইদহ","কুষ্টিয়া","চুয়াডাঙ্গা","মাগুরা","মেহেরপুর","নড়াইল",
+  "বরিশাল","পটুয়াখালী","ভোলা","পিরোজপুর","বরগুনা","ঝালকাঠি",
   "সিলেট","মৌলভীবাজার","হবিগঞ্জ","সুনামগঞ্জ",
-  "রংপুর","দিনাজপুর","গাইবান্ধা","কুড়িগ্রাম","লালমনিরহাট","নীলফামারী","পঞ্চগড়","ঠাকুরগাঁও",
-  "ময়মনসিংহ","জামালপুর","নেত্রকোণা","শেরপুর"
+  "রংপুর","দিনাজপুর","গাইবান্ধা","কুড়িগ্রাম","লালমনিরহাট","নীলফামারী","পঞ্চগড়","ঠাকুরগাঁও",
+  "ময়মনসিংহ","জামালপুর","নেত্রকোণা","শেরপুর"
 ];
 
 const SAMPLE_UPAZILAS = {
-  "লক্ষ্মীপুর": ["রায়পুর", "লক্ষ্মীপুর সদর", "রামগঞ্জ", "রামগতি", "কমলনগর"],
-  "চট্টগ্রাম": ["মীরসরাই", "সীতাকুণ্ড", "হাটহাজারী", "রাউজান", "পটিয়া", "আনোয়ারা", "সাতকানিয়া", "লোহাগাড়া", "বাঁশখালী", "ফটিকছড়ি", "বোয়ালখালী", "চন্দনাইশ", "রাঙ্গুনিয়া", "সন্দ্বীপ"],
-  "চাঁদপুর": ["চাঁদপুর সদর", "ফরিদগঞ্জ", "হাজীগঞ্জ", "কচুয়া", "মতলব উত্তর", "মতলব দক্ষিণ", "শাহরাস্তি", "হাইমচর"],
-  "কুমিল্লা": ["কুমিল্লা আদর্শ সদর", "লাকসাম", "দাউদকান্দি", "চৌদ্দগ্রাম", "বরুড়া", "বুড়িচং", "চান্দিনা", "দেবিদ্বার", "হোমনা", "মুরাদনগর", "নাঙ্গলকোট"],
-  "নোয়াখালী": ["নোয়াখালী সদর", "বেগমগঞ্জ", "চাটখিল", "কোম্পানীগঞ্জ", "হাতিয়া", "সেনবাগ", "সোনাইমুড়ী", "সুবর্ণচর", "কবিরহাট"],
-  "ফেনী": ["ফেনী সদর", "ছাগলনাইয়া", "দাগনভূঞা", "ফুলগাজী", "পরশুরাম", "সোনাগাজী"],
+  "লক্ষ্মীপুর": ["রায়পুর", "লক্ষ্মীপুর সদর", "রামগঞ্জ", "রামগতি", "কমলনগর"],
+  "চট্টগ্রাম": ["মীরসরাই", "সীতাকুণ্ড", "হাটহাজারী", "রাউজান", "পটিয়া", "আনোয়ারা", "সাতকানিয়া", "লোহাগাড়া", "বাঁশখালী", "ফটিকছড়ি", "বোয়ালখালী", "চন্দনাইশ", "রাঙ্গুনিয়া", "সন্দ্বীপ"],
+  "চাঁদপুর": ["চাঁদপুর সদর", "ফরিদগঞ্জ", "হাজীগঞ্জ", "কচুয়া", "মতলব উত্তর", "মতলব দক্ষিণ", "শাহরাস্তি", "হাইমচর"],
+  "কুমিল্লা": ["কুমিল্লা আদর্শ সদর", "লাকসাম", "দাউদকান্দি", "চৌদ্দগ্রাম", "বরুড়া", "বুড়িচং", "চান্দিনা", "দেবিদ্বার", "হোমনা", "মুরাদনগর", "নাঙ্গলকোট"],
+  "নোয়াখালী": ["নোয়াখালী সদর", "বেগমগঞ্জ", "চাটখিল", "কোম্পানীগঞ্জ", "হাতিয়া", "সেনবাগ", "সোনাইমুড়ী", "সুবর্ণচর", "কবিরহাট"],
+  "ফেনী": ["ফেনী সদর", "ছাগলনাইয়া", "দাগনভূঞা", "ফুলগাজী", "পরশুরাম", "সোনাগাজী"],
   "ঢাকা": ["সাভার", "ধামরাই", "কেরানীগঞ্জ", "দোহার", "নবাবগঞ্জ", "ঢাকা উত্তর", "ঢাকা দক্ষিণ"]
 };
 
@@ -1079,7 +1073,7 @@ function populateUpazilas(district, datalistId) {
 }
 
 /* ============================================================================
-   ৬. স্টেট, রিয়েল-টাইম লিসেনার ও ইউটিলিটি
+   ৬. স্টেট ও ইউটিলিটি
 ============================================================================ */
 let VOL = null;
 let SYS_CFG = {};
@@ -1092,6 +1086,7 @@ let QR_SCANNER = null;
 let CORE_LISTENERS = [];
 let YEAR_LISTENERS = [];
 let YEAR_DROPDOWN_READY = false;
+let TOAST_TIMER = null;
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -1101,7 +1096,8 @@ function showToast(msg, type = '') {
   const t = document.getElementById('toast');
   t.textContent = msg;
   t.className = 'toast show ' + type;
-  setTimeout(() => t.classList.remove('show'), 3200);
+  clearTimeout(TOAST_TIMER);
+  TOAST_TIMER = setTimeout(() => t.classList.remove('show'), 3200);
 }
 
 function openModal(id) { document.getElementById(id).classList.add('open'); }
@@ -1144,8 +1140,15 @@ function attachList(arr, path, handler) {
   arr.push({ ref, cb });
 }
 
+function friendlyError(err, fallback) {
+  const m = err && err.message ? err.message : '';
+  if (/permission_denied/i.test(m)) return 'অনুমতি নেই (Firebase Rules ব্লক করেছে)';
+  if (/network|offline|failed to fetch/i.test(m)) return 'ইন্টারনেট সংযোগ চেক করুন';
+  return m || fallback;
+}
+
 /* ============================================================================
-   ৭. স্বেচ্ছাসেবী লগইন / লগআউট ও রিয়েল-টাইম সিঙ্ক
+   ৭. লগইন / লগআউট ও রিয়েল-টাইম সিঙ্ক
 ============================================================================ */
 async function handleVolLogin(e) {
   e.preventDefault();
@@ -1154,34 +1157,35 @@ async function handleVolLogin(e) {
   btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> যাচাই হচ্ছে...';
 
   try {
-    const mob = document.getElementById('volLoginMobile').value.trim().replace(/\D/g, '');
+    const mob = toEnNum(document.getElementById('volLoginMobile').value).trim().replace(/\D/g, '');
     const pass = document.getElementById('volLoginPass').value;
 
     const volId = await dbGet('index_volunteer_mobile/' + mob);
-    if (!volId) throw new Error('এই মোবাইল নম্বরে কোনো স্বেচ্ছাসেবী অ্যাকাউন্ট পাওয়া যায়নি');
+    if (!volId) throw new Error('এই মোবাইল নম্বরে কোনো স্বেচ্ছাসেবী অ্যাকাউন্ট পাওয়া যায়নি');
 
     const v = await dbGet('volunteers/' + volId);
-    if (!v || v.password !== hashPass(pass)) throw new Error('পাসওয়ার্ড সঠিক নয়');
+    if (!v || v.password !== hashPass(pass)) throw new Error('পাসওয়ার্ড সঠিক নয়');
     if (!v.active) throw new Error('আপনার স্বেচ্ছাসেবী অ্যাকাউন্টটি অ্যাডমিন কর্তৃক স্থগিত আছে');
 
     VOL = v;
-    localStorage.setItem('mf_logged_vol', volId);
+    try { localStorage.setItem('mf_logged_vol', volId); } catch (e2) {}
     enterApp();
   } catch (err) {
-    showToast(err.message, 'error');
+    showToast(friendlyError(err, 'লগইন করা যায়নি'), 'error');
   } finally {
     btn.disabled = false;
     btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> লগইন করুন';
   }
 }
 
-function handleVolLogout(msg = 'লগআউট সম্পন্ন হয়েছে') {
+function handleVolLogout(msg = 'লগআউট সম্পন্ন হয়েছে') {
   stopQrScanner();
   detachListeners(CORE_LISTENERS);
   detachListeners(YEAR_LISTENERS);
   VOL = null;
   YEAR_DROPDOWN_READY = false;
-  localStorage.removeItem('mf_logged_vol');
+  STUDENTS = {}; APPS = {}; REPORTS = {};
+  try { localStorage.removeItem('mf_logged_vol'); } catch (e) {}
   document.getElementById('appShell').style.display = 'none';
   document.getElementById('loginScreen').style.display = 'flex';
   if (msg) showToast(msg);
@@ -1191,7 +1195,7 @@ function enterApp() {
   document.getElementById('loginScreen').style.display = 'none';
   document.getElementById('appShell').style.display = 'block';
   document.getElementById('heroVolName').textContent = VOL.name;
-  document.getElementById('heroVolMeta').textContent = `আইডি: ${VOL.volId} • দায়িত্ব: ${VOL.upazila}`;
+  document.getElementById('heroVolMeta').textContent = `আইডি: ${VOL.volId} • দায়িত্ব: ${VOL.upazila}`;
   document.getElementById('aUpazila').value = VOL.upazila || '';
 
   startCoreRealtimeSync();
@@ -1200,7 +1204,6 @@ function enterApp() {
 function startCoreRealtimeSync() {
   detachListeners(CORE_LISTENERS);
 
-  // ১. অ্যাডমিন স্বেচ্ছাসেবীকে সাসপেন্ড/ডিলিট করলে সাথে সাথে লগআউট
   attachList(CORE_LISTENERS, `volunteers/${VOL.volId}`, val => {
     if (!val || !val.active) {
       handleVolLogout('অ্যাডমিন আপনার স্বেচ্ছাসেবী অ্যাকাউন্টটি স্থগিত করেছেন');
@@ -1208,10 +1211,9 @@ function startCoreRealtimeSync() {
     }
     VOL = val;
     document.getElementById('heroVolName').textContent = VOL.name;
-    document.getElementById('heroVolMeta').textContent = `আইডি: ${VOL.volId} • দায়িত্ব: ${VOL.upazila}`;
+    document.getElementById('heroVolMeta').textContent = `আইডি: ${VOL.volId} • দায়িত্ব: ${VOL.upazila}`;
   });
 
-  // ২. সিস্টেম কনফিগ ও ডাইনামিক বছর রিয়েল-টাইম
   attachList(CORE_LISTENERS, 'system_config', val => {
     SYS_CFG = val || {};
     const activeYr = String(SYS_CFG?.active_exam?.year || '2027');
@@ -1226,7 +1228,6 @@ function startCoreRealtimeSync() {
     updateTopExamSubtitle();
   });
 
-  // ৩. শিক্ষার্থী তালিকা রিয়েল-টাইম
   attachList(CORE_LISTENERS, 'students', val => {
     STUDENTS = val || {};
     renderHallList();
@@ -1236,7 +1237,10 @@ function startCoreRealtimeSync() {
 
 function startYearRealtimeSync(year) {
   detachListeners(YEAR_LISTENERS);
+  // আগের বছরের ডেটা যেন নতুন বছরে না দেখায়
+  APPS = {}; REPORTS = {};
   updateTopExamSubtitle();
+  renderHomeStats(); renderHallList(); renderMarksList(); renderCashLedger(); renderMyReports();
 
   attachList(YEAR_LISTENERS, `exam_applications/${year}`, val => {
     APPS = val || {};
@@ -1265,9 +1269,11 @@ function populateYearDropdown(activeYr) {
 }
 
 function updateTopExamSubtitle() {
-  const examName = SYS_CFG?.active_exam?.year === SELECTED_YEAR
+  // সংখ্যা বনাম স্ট্রিং তুলনার বাগ ঠিক: দুটোকেই String করা হয়েছে
+  const isActiveYear = String(SYS_CFG?.active_exam?.year ?? '') === String(SELECTED_YEAR);
+  const examName = isActiveYear && SYS_CFG.active_exam.title
     ? SYS_CFG.active_exam.title
-    : `মেধায়ন ফাউন্ডেশন বৃত্তি পরীক্ষা - ${toBnNum(SELECTED_YEAR)}`;
+    : `মেধায়ন ফাউন্ডেশন বৃত্তি পরীক্ষা - ${toBnNum(SELECTED_YEAR)}`;
   document.getElementById('topExamSubtitle').textContent = examName;
 }
 
@@ -1294,39 +1300,43 @@ function renderHomeStats() {
 }
 
 /* ============================================================================
-   ৮. পরীক্ষা কেন্দ্র — লাইভ QR স্ক্যানার, এডমিট যাচাই ও হাজিরা
+   ৮. QR স্ক্যানার, এডমিট যাচাই ও হাজিরা
 ============================================================================ */
 function startQrScanner() {
+  if (QR_SCANNER) return; // ডাবল-ক্লিকে দুটি স্ক্যানার চালু হওয়া রোধ
   const wrap = document.getElementById('qrReaderWrap');
   wrap.style.display = 'block';
   document.getElementById('btnStartScan').style.display = 'none';
   document.getElementById('btnStopScan').style.display = 'inline-flex';
 
   if (typeof Html5Qrcode === 'undefined') {
-    showToast('QR স্ক্যানার লাইব্রেরি লোড হয়নি, রোল নম্বর লিখে সার্চ করুন', 'error');
+    showToast('QR স্ক্যানার লাইব্রেরি লোড হয়নি, রোল নম্বর লিখে সার্চ করুন', 'error');
     stopQrScanner();
     return;
   }
 
-  QR_SCANNER = new Html5Qrcode("qrReader");
-  QR_SCANNER.start(
+  const scanner = new Html5Qrcode("qrReader");
+  QR_SCANNER = scanner;
+  scanner.start(
     { facingMode: "environment" },
     { fps: 10, qrbox: { width: 220, height: 220 } },
     async (decodedText) => {
       stopQrScanner();
-      await processScannedQR(decodedText);
+      try { await processScannedQR(decodedText); }
+      catch (err) { showToast(friendlyError(err, 'QR যাচাই করা যায়নি'), 'error'); }
     },
     () => {}
   ).catch(() => {
-    showToast('ক্যামেরা চালু করা যায়নি (ক্যামেরা অনুমতি দিন অথবা নিচে রোল লিখুন)', 'error');
+    showToast('ক্যামেরা চালু করা যায়নি (ক্যামেরা অনুমতি দিন অথবা নিচে রোল লিখুন)', 'error');
     stopQrScanner();
   });
 }
 
 function stopQrScanner() {
-  if (QR_SCANNER) {
-    try { QR_SCANNER.stop().then(() => QR_SCANNER.clear()).catch(() => {}); } catch (e) {}
-    QR_SCANNER = null;
+  const sc = QR_SCANNER;
+  QR_SCANNER = null;
+  if (sc) {
+    try { sc.stop().then(() => sc.clear()).catch(() => {}); } catch (e) {}
   }
   const wrap = document.getElementById('qrReaderWrap');
   if (wrap) wrap.style.display = 'none';
@@ -1344,9 +1354,9 @@ async function processScannedQR(qrText) {
     const url = new URL(qrText);
     const admitToken = url.searchParams.get('verify_admit');
     if (admitToken && admitToken.includes('_')) {
-      const [yr, aid] = admitToken.split('_');
-      targetYear = yr;
-      targetAppId = aid;
+      const idx = admitToken.indexOf('_');
+      targetYear = admitToken.slice(0, idx);
+      targetAppId = admitToken.slice(idx + 1);
     }
   } catch (e) {
     targetAppId = qrText.trim();
@@ -1355,37 +1365,42 @@ async function processScannedQR(qrText) {
   if (targetAppId) {
     let app = await dbGet(`exam_applications/${targetYear}/${targetAppId}`);
     if (!app) {
-      const idx = await dbGet(`index_roll/${SELECTED_YEAR}_${targetAppId}`);
+      // targetYear ব্যবহার করা হয়েছে (আগে SELECTED_YEAR ছিল)
+      const idx = await dbGet(`index_roll/${targetYear}_${targetAppId}`);
       if (idx) {
         targetYear = idx.year;
         app = await dbGet(`exam_applications/${idx.year}/${idx.appId}`);
       }
     }
     if (app) {
-      renderVerifiedStudentCard(app, targetYear);
+      await renderVerifiedStudentCard(app, targetYear);
       return;
     }
   }
-  showToast('অবৈধ QR কোড বা পরীক্ষার্থী পাওয়া যায়নি!', 'error');
+  showToast('অবৈধ QR কোড বা পরীক্ষার্থী পাওয়া যায়নি!', 'error');
 }
 
 async function verifyManualRoll(e) {
   e.preventDefault();
-  const q = document.getElementById('hallRollInput').value.trim();
+  const q = toEnNum(document.getElementById('hallRollInput').value).trim();
   if (!q) return;
 
-  const idx = await dbGet(`index_roll/${SELECTED_YEAR}_${q}`);
-  let app = idx ? await dbGet(`exam_applications/${idx.year}/${idx.appId}`) : null;
-  if (!app) app = APPS[q] || Object.values(APPS).find(a => a.roll === q || a.appId === q);
+  try {
+    const idx = await dbGet(`index_roll/${SELECTED_YEAR}_${q}`);
+    let app = idx ? await dbGet(`exam_applications/${idx.year}/${idx.appId}`) : null;
+    if (!app) app = APPS[q] || Object.values(APPS).find(a => String(a.roll) === q || a.appId === q);
 
-  if (!app) {
-    document.getElementById('hallVerifyResult').innerHTML = `
-      <div style="background:#fee2e2; color:#991b1b; padding:12px; border-radius:10px; margin-top:10px; text-align:center;">
-        ${toBnNum(SELECTED_YEAR)} সালের পরীক্ষায় এই রোল/আবেদন নম্বরে কোনো পরীক্ষার্থী পাওয়া যায়নি।
-      </div>`;
-    return;
+    if (!app) {
+      document.getElementById('hallVerifyResult').innerHTML = `
+        <div style="background:#fee2e2; color:#991b1b; padding:12px; border-radius:10px; margin-top:10px; text-align:center;">
+          ${toBnNum(SELECTED_YEAR)} সালের পরীক্ষায় এই রোল/আবেদন নম্বরে কোনো পরীক্ষার্থী পাওয়া যায়নি।
+        </div>`;
+      return;
+    }
+    await renderVerifiedStudentCard(app, idx ? idx.year : SELECTED_YEAR);
+  } catch (err) {
+    showToast(friendlyError(err, 'খুঁজতে সমস্যা হয়েছে'), 'error');
   }
-  renderVerifiedStudentCard(app, SELECTED_YEAR);
 }
 
 async function renderVerifiedStudentCard(app, year) {
@@ -1394,7 +1409,7 @@ async function renderVerifiedStudentCard(app, year) {
     ? '<span class="badge badge-success"><i class="fa-solid fa-check"></i> উপস্থিত (Present)</span>'
     : (app.attendance === 'absent'
       ? '<span class="badge badge-danger">অনুপস্থিত</span>'
-      : '<span class="badge badge-warning">হাজিরা দেওয়া হয়নি</span>');
+      : '<span class="badge badge-warning">হাজিরা দেওয়া হয়নি</span>');
 
   document.getElementById('hallVerifyResult').innerHTML = `
     <div class="verify-card">
@@ -1408,9 +1423,9 @@ async function renderVerifiedStudentCard(app, year) {
         <img class="stu-verify-pic" src="${esc(stu.photo || '')}" crossorigin="anonymous" alt="Student">
         <div>
           <h3 style="font-size:16px; color:#065f46;">${esc(stu.name || app.studentName)}</h3>
-          <div style="font-size:14px; font-weight:700;">রোল: ${esc(app.roll || 'বরাদ্দ হয়নি')} • ${esc(app.studentClass)}</div>
+          <div style="font-size:14px; font-weight:700;">রোল: ${esc(app.roll || 'বরাদ্দ হয়নি')} • ${esc(app.studentClass)}</div>
           <div class="text-muted">${esc(stu.school || app.school)}</div>
-          <div class="text-muted">কেন্দ্র: <strong>${esc(app.center || 'নির্ধারিত নয়')}</strong></div>
+          <div class="text-muted">কেন্দ্র: <strong>${esc(app.center || 'নির্ধারিত নয়')}</strong></div>
         </div>
       </div>
       ${app.status === 'approved' ? `
@@ -1428,18 +1443,22 @@ async function renderVerifiedStudentCard(app, year) {
 }
 
 async function markAttendance(year, appId, status) {
-  const nowStr = new Date().toLocaleString('bn-BD');
-  await dbUpdate({
-    [`exam_applications/${year}/${appId}/attendance`]: status,
-    [`exam_applications/${year}/${appId}/attendanceBy`]: `${VOL.name} (${VOL.volId})`,
-    [`exam_applications/${year}/${appId}/attendanceAt`]: nowStr
-  });
+  try {
+    const nowStr = new Date().toLocaleString('bn-BD');
+    await dbUpdate({
+      [`exam_applications/${year}/${appId}/attendance`]: status,
+      [`exam_applications/${year}/${appId}/attendanceBy`]: `${VOL.name} (${VOL.volId})`,
+      [`exam_applications/${year}/${appId}/attendanceAt`]: nowStr
+    });
 
-  const updated = APPS[appId] || await dbGet(`exam_applications/${year}/${appId}`);
-  if (updated && document.getElementById('hallVerifyResult').innerHTML.trim()) {
-    renderVerifiedStudentCard({ ...updated, attendance: status }, year);
+    if (document.getElementById('hallVerifyResult').innerHTML.trim()) {
+      const updated = await dbGet(`exam_applications/${year}/${appId}`);
+      if (updated) await renderVerifiedStudentCard(updated, year);
+    }
+    showToast(status === 'present' ? 'উপস্থিতি (Present) লাইভ রেকর্ড হয়েছে!' : 'অনুপস্থিত চিহ্নিত করা হয়েছে', status === 'present' ? 'success' : '');
+  } catch (err) {
+    showToast(friendlyError(err, 'হাজিরা সেভ করা যায়নি, আবার চেষ্টা করুন'), 'error');
   }
-  showToast(status === 'present' ? 'উপস্থিতি (Present) লাইভ রেকর্ড হয়েছে!' : 'অনুপস্থিত চিহ্নিত করা হয়েছে', status === 'present' ? 'success' : '');
 }
 
 function renderHallList() {
@@ -1496,9 +1515,10 @@ function renderHallList() {
 }
 
 /* ============================================================================
-   ৯. খাতা মূল্যায়ন ও নাম্বার ইনপুট
+   ৯. খাতা মূল্যায়ন
 ============================================================================ */
 function renderMarksList() {
+  if (!VOL) return;
   const cls = document.getElementById('marksClassFilter').value;
   const st = document.getElementById('marksStatusFilter').value;
   const q = (document.getElementById('marksSearchInput').value || '').toLowerCase().trim();
@@ -1515,7 +1535,7 @@ function renderMarksList() {
 
   const box = document.getElementById('marksCandidatesBox');
   if (!list.length) {
-    box.innerHTML = '<div class="card text-muted" style="text-align:center;">খাতা মূল্যায়নের জন্য কোনো পরীক্ষার্থী পাওয়া যায়নি।</div>';
+    box.innerHTML = '<div class="card text-muted" style="text-align:center;">খাতা মূল্যায়নের জন্য কোনো পরীক্ষার্থী পাওয়া যায়নি।</div>';
     return;
   }
 
@@ -1549,9 +1569,9 @@ function addMarkRow(sub = '', full = 25, got = '') {
   const div = document.createElement('div');
   div.className = 'mark-row';
   div.innerHTML = `
-    <input type="text" class="form-control m-sub" placeholder="বিষয়" value="${esc(sub)}" required>
-    <input type="number" class="form-control m-full" value="${esc(full)}" oninput="recalcTotalMarks()" required>
-    <input type="number" class="form-control m-got" value="${esc(got)}" placeholder="০" oninput="recalcTotalMarks()" required>
+    <input type="text" class="form-control m-sub" placeholder="বিষয়" value="${esc(sub)}" required>
+    <input type="number" min="0" step="any" class="form-control m-full" value="${esc(full)}" oninput="recalcTotalMarks()" required>
+    <input type="number" min="0" step="any" class="form-control m-got" value="${esc(got)}" placeholder="০" oninput="recalcTotalMarks()" required>
     <button type="button" class="btn btn-danger btn-sm" style="padding:8px 0;" onclick="this.parentElement.remove(); recalcTotalMarks();">&times;</button>
   `;
   wrap.appendChild(div);
@@ -1569,8 +1589,8 @@ function recalcTotalMarks() {
 
 function openMarksModal(year, appId) {
   const app = APPS[appId];
-  if (!app) return;
-  if (app.resultPublished) return showToast('ফলাফল ইতিমধ্যেই প্রকাশিত হয়ে গেছে, পরিবর্তনের জন্য অ্যাডমিনের সাথে যোগাযোগ করুন', 'error');
+  if (!app) return showToast('আবেদনটি খুঁজে পাওয়া যায়নি', 'error');
+  if (app.resultPublished) return showToast('ফলাফল ইতিমধ্যেই প্রকাশিত হয়ে গেছে, পরিবর্তনের জন্য অ্যাডমিনের সাথে যোগাযোগ করুন', 'error');
 
   const stu = STUDENTS[app.studentId] || {};
   document.getElementById('mmYear').value = year;
@@ -1583,7 +1603,7 @@ function openMarksModal(year, appId) {
 
   const wrap = document.getElementById('mmRowsContainer');
   wrap.innerHTML = '';
-  const marksArr = Array.isArray(app.marks) ? app.marks : Object.values(app.marks || {});
+  const marksArr = Array.isArray(app.marks) ? app.marks.filter(Boolean) : Object.values(app.marks || {});
   const marks = marksArr.length ? marksArr : [
     { subject: 'বাংলা', full: 25, got: '' },
     { subject: 'ইংরেজি', full: 25, got: '' },
@@ -1603,6 +1623,13 @@ async function saveVolunteerMarks(e) {
     const year = document.getElementById('mmYear').value;
     const appId = document.getElementById('mmAppId').value;
 
+    // সেভের মুহূর্তে সার্ভার থেকে দেখে নিন ফলাফল পাবলিশ হয়ে গেছে কিনা
+    const fresh = await dbGet(`exam_applications/${year}/${appId}`);
+    if (fresh && fresh.resultPublished) {
+      closeModal('marksModal');
+      throw new Error('ফলাফল ইতিমধ্যে প্রকাশিত হয়েছে, নম্বর পরিবর্তন করা যাবে না');
+    }
+
     const marks = [];
     let totalMarks = 0, fullMarks = 0;
     document.querySelectorAll('#mmRowsContainer .mark-row').forEach(r => {
@@ -1610,13 +1637,14 @@ async function saveVolunteerMarks(e) {
       const full = Number(r.querySelector('.m-full').value) || 0;
       const got = Number(r.querySelector('.m-got').value) || 0;
       if (subject) {
-        if (got > full) throw new Error(`${subject} বিষয়ে প্রাপ্ত নম্বর পূর্ণমানের চেয়ে বেশি হতে পারে না`);
-        if (got < 0) throw new Error(`${subject} বিষয়ে নম্বর ০-এর কম হতে পারে না`);
+        if (got > full) throw new Error(`${subject} বিষয়ে প্রাপ্ত নম্বর পূর্ণমানের চেয়ে বেশি হতে পারে না`);
+        if (got < 0 || full < 0) throw new Error(`${subject} বিষয়ে নম্বর ০-এর কম হতে পারে না`);
         marks.push({ subject, full, got });
         fullMarks += full;
         totalMarks += got;
       }
     });
+    if (!marks.length) throw new Error('কমপক্ষে একটি বিষয়ের নম্বর দিন');
 
     const remark = document.getElementById('mmRemark').value.trim();
     const nowStr = new Date().toLocaleString('bn-BD');
@@ -1632,16 +1660,16 @@ async function saveVolunteerMarks(e) {
     });
 
     closeModal('marksModal');
-    showToast(`খাতার নম্বর (${toBnNum(totalMarks)}/${toBnNum(fullMarks)}) লাইভ জমা হয়েছে!`, 'success');
+    showToast(`খাতার নম্বর (${toBnNum(totalMarks)}/${toBnNum(fullMarks)}) লাইভ জমা হয়েছে!`, 'success');
   } catch (err) {
-    showToast(err.message || 'নম্বর সেভ করতে সমস্যা হয়েছে', 'error');
+    showToast(friendlyError(err, 'নম্বর সেভ করতে সমস্যা হয়েছে'), 'error');
   } finally {
     btn.disabled = false;
   }
 }
 
 /* ============================================================================
-   ১০. সহযোগিতামূলক কাজ — ImgBB নিবন্ধন ও নগদ ফি কালেকশন
+   ১০. নিবন্ধন ও নগদ ফি কালেকশন
 ============================================================================ */
 function previewAssistPhoto(input) {
   if (input.files && input.files[0]) {
@@ -1651,30 +1679,64 @@ function previewAssistPhoto(input) {
   }
 }
 
+function buildApplication(ae, stu, appId, recNo, studentClass) {
+  return {
+    appId,
+    studentId: stu.studentId,
+    studentName: stu.name,
+    school: stu.school,
+    district: stu.district,
+    upazila: stu.upazila,
+    year: String(ae.year),
+    examTitle: ae.title,
+    studentClass,
+    payMethod: `স্বেচ্ছাসেবী নগদ (${VOL.name})`,
+    trxId: recNo,
+    fee: Number(ae.fee) || 200,
+    examDate: ae.exam_date || '',
+    examTime: ae.exam_time || 'সকাল ১০:০০ ঘটিকা',
+    status: 'pending',
+    collectedByVol: VOL.volId,
+    collectedByName: VOL.name,
+    appliedAt: new Date().toISOString().slice(0, 10)
+  };
+}
+
 async function handleAssistedRegister(e) {
   e.preventDefault();
   const btn = document.getElementById('btnAssistReg');
   btn.disabled = true;
   btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> ImgBB-তে ছবি আপলোড ও সংরক্ষণ হচ্ছে...';
 
+  const claimed = []; // ব্যর্থ হলে ছেড়ে দেওয়ার জন্য
+
   try {
-    const mobile = document.getElementById('aMobile').value.trim().replace(/\D/g, '');
-    const birthReg = document.getElementById('aBirthReg').value.trim().replace(/\D/g, '');
+    const mobile = toEnNum(document.getElementById('aMobile').value).trim().replace(/\D/g, '');
+    const birthReg = toEnNum(document.getElementById('aBirthReg').value).trim().replace(/\D/g, '');
     const photoFile = document.getElementById('aPhotoFile').files[0];
 
-    if (mobile.length < 11) throw new Error('সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন');
+    if (!/^01\d{9}$/.test(mobile)) throw new Error('সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (01 দিয়ে শুরু)');
     if (birthReg.length < 10) throw new Error('সঠিক জন্ম নিবন্ধন নম্বর দিন');
     if (!photoFile) throw new Error('শিক্ষার্থীর ছবি নির্বাচন করুন');
+    const district = document.getElementById('aDistrict').value;
+    if (!district) throw new Error('জেলা নির্বাচন করুন');
 
-    const [exBreg, exMob] = await Promise.all([
-      dbGet('index_breg/' + birthReg),
-      dbGet('index_mobile/' + mobile)
-    ]);
-    if (exBreg) throw new Error('এই জন্ম নিবন্ধন নম্বরে ইতিমধ্যেই অ্যাকাউন্ট রয়েছে!');
-    if (exMob) throw new Error('এই মোবাইল নম্বরে ইতিমধ্যেই অ্যাকাউন্ট রয়েছে!');
+    const alsoApply = document.getElementById('aAlsoApply').checked;
+    const ae = SYS_CFG?.active_exam;
+    if (alsoApply && (!ae || !ae.is_open)) {
+      throw new Error('বর্তমানে পরীক্ষার আবেদন বন্ধ আছে (চেকবক্স আনচেক করে শুধু নিবন্ধন করুন)');
+    }
 
-    const photoUrl = await uploadToImgBB(photoFile);
     const studentId = `MF-${new Date().getFullYear()}-${Math.floor(10000 + Math.random() * 90000)}`;
+
+    // ১. আগে ইনডেক্স দখল (অ্যাটমিক) — রেস কন্ডিশন বন্ধ
+    if (!(await claimIndex('index_mobile/' + mobile, studentId))) throw new Error('এই মোবাইল নম্বরে ইতিমধ্যেই অ্যাকাউন্ট রয়েছে!');
+    claimed.push(['index_mobile/' + mobile, studentId]);
+    if (!(await claimIndex('index_breg/' + birthReg, studentId))) throw new Error('এই জন্ম নিবন্ধন নম্বরে ইতিমধ্যেই অ্যাকাউন্ট রয়েছে!');
+    claimed.push(['index_breg/' + birthReg, studentId]);
+
+    // ২. ছবি আপলোড
+    const photoUrl = await uploadToImgBB(photoFile);
 
     const stuObj = {
       studentId,
@@ -1683,62 +1745,42 @@ async function handleAssistedRegister(e) {
       mobile,
       password: hashPass(document.getElementById('aPass').value),
       school: document.getElementById('aSchool').value.trim(),
-      district: document.getElementById('aDistrict').value,
+      district,
       upazila: document.getElementById('aUpazila').value.trim(),
       fatherName: document.getElementById('aFather').value.trim(),
-      fatherNid: document.getElementById('aFatherNid').value.trim(),
+      fatherNid: toEnNum(document.getElementById('aFatherNid').value).trim(),
       motherName: document.getElementById('aMother').value.trim(),
-      motherNid: document.getElementById('aMotherNid').value.trim(),
+      motherNid: toEnNum(document.getElementById('aMotherNid').value).trim(),
       address: document.getElementById('aAddress').value.trim(),
       photo: photoUrl,
       registeredByVol: `${VOL.name} (${VOL.volId})`,
       createdAt: new Date().toISOString().slice(0, 10)
     };
 
-    const updates = {
-      [`students/${studentId}`]: stuObj,
-      [`index_mobile/${mobile}`]: studentId,
-      [`index_breg/${birthReg}`]: studentId
-    };
+    const updates = { [`students/${studentId}`]: stuObj };
 
     let receiptMsg = '';
-    if (document.getElementById('aAlsoApply').checked) {
-      const ae = SYS_CFG?.active_exam;
-      if (!ae || !ae.is_open) throw new Error('বর্তমানে পরীক্ষার আবেদন বন্ধ আছে (চেকবক্স আনচেক করে শুধু নিবন্ধন করুন)');
-      const appId = `APP-${ae.year}-${Math.floor(1000 + Math.random() * 9000)}`;
-      const recNo = `VREC-${VOL.volId.slice(-4)}-${Math.floor(100 + Math.random() * 900)}`;
-
-      updates[`exam_applications/${ae.year}/${appId}`] = {
-        appId,
-        studentId,
-        studentName: stuObj.name,
-        school: stuObj.school,
-        district: stuObj.district,
-        upazila: stuObj.upazila,
-        year: String(ae.year),
-        examTitle: ae.title,
-        studentClass: document.getElementById('aApplyClass').value,
-        payMethod: `স্বেচ্ছাসেবী নগদ (${VOL.name})`,
-        trxId: recNo,
-        fee: Number(ae.fee) || 200,
-        examDate: ae.exam_date || '',
-        examTime: ae.exam_time || 'সকাল ১০:০০ ঘটিকা',
-        status: 'pending',
-        collectedByVol: VOL.volId,
-        collectedByName: VOL.name,
-        appliedAt: new Date().toISOString().slice(0, 10)
-      };
+    if (alsoApply) {
+      const appId = `APP-${ae.year}-${uniqueSuffix()}`;
+      const recNo = `VREC-${String(VOL.volId).slice(-4)}-${uniqueSuffix()}`;
+      updates[`exam_applications/${ae.year}/${appId}`] = buildApplication(ae, stuObj, appId, recNo, document.getElementById('aApplyClass').value);
       updates[`student_exams/${studentId}/${ae.year}`] = appId;
       receiptMsg = ` • রশিদ নং: ${recNo}`;
     }
 
     await dbUpdate(updates);
+    claimed.length = 0; // সফল — ইনডেক্স রেখে দিন
+
     document.getElementById('assistRegForm').reset();
+    document.getElementById('aPhotoPreview').src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%23e2e8f0' width='100' height='100'/%3E%3Ctext x='50' y='55' text-anchor='middle' fill='%2364748b' font-size='14'%3Eছবি%3C/text%3E%3C/svg%3E";
     document.getElementById('aUpazila').value = VOL.upazila || '';
     document.getElementById('aPass').value = '123456';
+    document.getElementById('aApplyClassWrap').style.display = 'block';
     showToast(`নিবন্ধন সফল! Student ID: ${studentId}${receiptMsg}`, 'success');
   } catch (err) {
-    showToast(err.message, 'error');
+    // ব্যর্থ হলে দখল করা ইনডেক্স ছেড়ে দিন, যেন আবার চেষ্টা করা যায়
+    for (const [p, v] of claimed) await releaseIndex(p, v);
+    showToast(friendlyError(err, 'নিবন্ধন করা যায়নি'), 'error');
   } finally {
     btn.disabled = false;
     btn.innerHTML = '<i class="fa-solid fa-check-circle"></i> শিক্ষার্থী নিবন্ধন সম্পন্ন করুন';
@@ -1747,92 +1789,93 @@ async function handleAssistedRegister(e) {
 
 async function findStudentForApply(e) {
   e.preventDefault();
-  const q = document.getElementById('existStuQuery').value.trim();
+  const q = toEnNum(document.getElementById('existStuQuery').value).trim();
   const box = document.getElementById('existStuApplyResult');
   box.innerHTML = '<p class="text-muted">খোঁজা হচ্ছে...</p>';
 
-  let sid = STUDENTS[q] ? q : await dbGet('index_mobile/' + q.replace(/\D/g, ''));
-  const stu = sid ? (STUDENTS[sid] || await dbGet('students/' + sid)) : null;
+  try {
+    const sid = STUDENTS[q] ? q : await dbGet('index_mobile/' + q.replace(/\D/g, ''));
+    const stu = sid ? (STUDENTS[sid] || await dbGet('students/' + sid)) : null;
 
-  if (!stu) {
-    box.innerHTML = '<p style="color:var(--danger); font-size:13px;">কোনো নিবন্ধিত শিক্ষার্থী পাওয়া যায়নি।</p>';
-    return;
-  }
+    if (!stu) {
+      box.innerHTML = '<p style="color:var(--danger); font-size:13px;">কোনো নিবন্ধিত শিক্ষার্থী পাওয়া যায়নি।</p>';
+      return;
+    }
 
-  const ae = SYS_CFG?.active_exam;
-  if (!ae || !ae.is_open) {
-    box.innerHTML = '<p style="color:var(--danger); font-size:13px;">বর্তমানে কোনো পরীক্ষার আবেদন চালু নেই।</p>';
-    return;
-  }
+    const ae = SYS_CFG?.active_exam;
+    if (!ae || !ae.is_open) {
+      box.innerHTML = '<p style="color:var(--danger); font-size:13px;">বর্তমানে কোনো পরীক্ষার আবেদন চালু নেই।</p>';
+      return;
+    }
 
-  const already = await dbGet(`student_exams/${stu.studentId}/${ae.year}`);
-  box.innerHTML = `
-    <div class="list-item">
-      <div style="display:flex; gap:10px; align-items:center; margin-bottom:10px;">
-        <img src="${esc(stu.photo)}" crossorigin="anonymous" style="width:54px;height:54px;border-radius:10px;object-fit:cover;">
-        <div>
-          <strong>${esc(stu.name)}</strong> <span class="badge badge-info">${esc(stu.studentId)}</span>
-          <div class="text-muted">${esc(stu.school)} • ${esc(stu.upazila)}</div>
-        </div>
-      </div>
-      ${already ? `<div class="badge badge-warning">ইতিমধ্যেই ${toBnNum(ae.year)} সালের আবেদন (${esc(already)}) করা আছে</div>` : `
-        <form onsubmit="submitExistingStudentApp(event, '${esc(stu.studentId)}')">
-          <div class="form-group">
-            <label class="form-label">${esc(ae.title)} — শ্রেণি নির্বাচন করুন (ফি: ${toBnNum(ae.fee)} টাকা)</label>
-            <select id="existApplyClass" class="form-control" required>
-              <option value="৩য় শ্রেণি">৩য় শ্রেণি</option>
-              <option value="৪র্থ শ্রেণি">৪র্থ শ্রেণি</option>
-              <option value="৫ম শ্রেণি">৫ম শ্রেণি</option>
-              <option value="৬ষ্ঠ শ্রেণি">৬ষ্ঠ শ্রেণি</option>
-              <option value="৭ম শ্রেণি">৭ম শ্রেণি</option>
-              <option value="৮ম শ্রেণি">৮ম শ্রেণি</option>
-              <option value="৯ম শ্রেণি">৯ম শ্রেণি</option>
-              <option value="১০ম শ্রেণি">১০ম শ্রেণি</option>
-            </select>
+    const already = await dbGet(`student_exams/${stu.studentId}/${ae.year}`);
+    box.innerHTML = `
+      <div class="list-item">
+        <div style="display:flex; gap:10px; align-items:center; margin-bottom:10px;">
+          <img src="${esc(stu.photo)}" crossorigin="anonymous" style="width:54px;height:54px;border-radius:10px;object-fit:cover;">
+          <div>
+            <strong>${esc(stu.name)}</strong> <span class="badge badge-info">${esc(stu.studentId)}</span>
+            <div class="text-muted">${esc(stu.school)} • ${esc(stu.upazila)}</div>
           </div>
-          <button type="submit" class="btn btn-emerald btn-block">
-            <i class="fa-solid fa-receipt"></i> নগদ ফি গ্রহণ ও আবেদন সাবমিট করুন
-          </button>
-        </form>
-      `}
-    </div>
-  `;
+        </div>
+        ${already ? `<div class="badge badge-warning">ইতিমধ্যেই ${toBnNum(ae.year)} সালের আবেদন (${esc(already)}) করা আছে</div>` : `
+          <form onsubmit="submitExistingStudentApp(event, '${esc(stu.studentId)}')">
+            <div class="form-group">
+              <label class="form-label">${esc(ae.title)} — শ্রেণি নির্বাচন করুন (ফি: ${toBnNum(ae.fee)} টাকা)</label>
+              <select id="existApplyClass" class="form-control" required>
+                <option value="৩য় শ্রেণি">৩য় শ্রেণি</option>
+                <option value="৪র্থ শ্রেণি">৪র্থ শ্রেণি</option>
+                <option value="৫ম শ্রেণি">৫ম শ্রেণি</option>
+                <option value="৬ষ্ঠ শ্রেণি">৬ষ্ঠ শ্রেণি</option>
+                <option value="৭ম শ্রেণি">৭ম শ্রেণি</option>
+                <option value="৮ম শ্রেণি">৮ম শ্রেণি</option>
+                <option value="৯ম শ্রেণি">৯ম শ্রেণি</option>
+                <option value="১০ম শ্রেণি">১০ম শ্রেণি</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-emerald btn-block" id="btnExistApply">
+              <i class="fa-solid fa-receipt"></i> নগদ ফি গ্রহণ ও আবেদন সাবমিট করুন
+            </button>
+          </form>
+        `}
+      </div>
+    `;
+  } catch (err) {
+    box.innerHTML = '';
+    showToast(friendlyError(err, 'শিক্ষার্থী খুঁজতে সমস্যা হয়েছে'), 'error');
+  }
 }
 
 async function submitExistingStudentApp(e, sid) {
   e.preventDefault();
-  const stu = STUDENTS[sid] || await dbGet('students/' + sid);
-  const ae = SYS_CFG.active_exam;
-  const appId = `APP-${ae.year}-${Math.floor(1000 + Math.random() * 9000)}`;
-  const recNo = `VREC-${VOL.volId.slice(-4)}-${Math.floor(100 + Math.random() * 900)}`;
+  const btn = document.getElementById('btnExistApply');
+  if (btn) btn.disabled = true; // ডাবল সাবমিট রোধ
 
-  await dbUpdate({
-    [`exam_applications/${ae.year}/${appId}`]: {
-      appId,
-      studentId: stu.studentId,
-      studentName: stu.name,
-      school: stu.school,
-      district: stu.district,
-      upazila: stu.upazila,
-      year: String(ae.year),
-      examTitle: ae.title,
-      studentClass: document.getElementById('existApplyClass').value,
-      payMethod: `স্বেচ্ছাসেবী নগদ (${VOL.name})`,
-      trxId: recNo,
-      fee: Number(ae.fee) || 200,
-      examDate: ae.exam_date || '',
-      examTime: ae.exam_time || 'সকাল ১০:০০ ঘটিকা',
-      status: 'pending',
-      collectedByVol: VOL.volId,
-      collectedByName: VOL.name,
-      appliedAt: new Date().toISOString().slice(0, 10)
-    },
-    [`student_exams/${stu.studentId}/${ae.year}`]: appId
-  });
+  try {
+    const stu = STUDENTS[sid] || await dbGet('students/' + sid);
+    const ae = SYS_CFG.active_exam;
+    if (!stu) throw new Error('শিক্ষার্থীর তথ্য পাওয়া যায়নি');
+    if (!ae || !ae.is_open) throw new Error('বর্তমানে পরীক্ষার আবেদন বন্ধ');
 
-  document.getElementById('existStuApplyResult').innerHTML = `
-    <div class="info-box">আবেদন সফল হয়েছে! আবেদন নং: <strong>${appId}</strong> • নগদ রশিদ নং: <strong>${recNo}</strong></div>`;
-  showToast('নগদ ফি ও আবেদন লাইভ রেকর্ড হয়েছে!', 'success');
+    // সাবমিটের মুহূর্তে আবার চেক — অন্য কেউ ইতিমধ্যে আবেদন করে দিলে ডুপ্লিকেট হবে না
+    const already = await dbGet(`student_exams/${stu.studentId}/${ae.year}`);
+    if (already) throw new Error('এই শিক্ষার্থীর আবেদন ইতিমধ্যেই করা আছে');
+
+    const appId = `APP-${ae.year}-${uniqueSuffix()}`;
+    const recNo = `VREC-${String(VOL.volId).slice(-4)}-${uniqueSuffix()}`;
+
+    await dbUpdate({
+      [`exam_applications/${ae.year}/${appId}`]: buildApplication(ae, stu, appId, recNo, document.getElementById('existApplyClass').value),
+      [`student_exams/${stu.studentId}/${ae.year}`]: appId
+    });
+
+    document.getElementById('existStuApplyResult').innerHTML = `
+      <div class="info-box">আবেদন সফল হয়েছে! আবেদন নং: <strong>${esc(appId)}</strong> • নগদ রশিদ নং: <strong>${esc(recNo)}</strong></div>`;
+    showToast('নগদ ফি ও আবেদন লাইভ রেকর্ড হয়েছে!', 'success');
+  } catch (err) {
+    if (btn) btn.disabled = false;
+    showToast(friendlyError(err, 'আবেদন সাবমিট করা যায়নি'), 'error');
+  }
 }
 
 function renderCashLedger() {
@@ -1846,7 +1889,7 @@ function renderCashLedger() {
     box.innerHTML = '<p class="text-muted">এই বছরে আপনি এখনো কোনো নগদ ফি সংগ্রহ করেননি।</p>';
     return;
   }
-  box.innerHTML = mine.reverse().map(a => `
+  box.innerHTML = [...mine].reverse().map(a => `
     <div class="list-item">
       <div class="list-head">
         <div>
@@ -1861,23 +1904,31 @@ function renderCashLedger() {
 }
 
 /* ============================================================================
-   ১১. কেন্দ্রের রিপোর্ট ও সাপোর্ট লগ
+   ১১. রিপোর্ট
 ============================================================================ */
 async function submitVolunteerReport(e) {
   e.preventDefault();
-  const repId = 'REP-' + Date.now();
-  const payload = {
-    repId,
-    volId: VOL.volId,
-    volName: VOL.name,
-    upazila: VOL.upazila,
-    type: document.getElementById('repType').value,
-    message: document.getElementById('repMsg').value.trim(),
-    createdAt: new Date().toLocaleString('bn-BD')
-  };
-  await dbSet(`volunteer_reports/${SELECTED_YEAR}/${repId}`, payload);
-  document.getElementById('repMsg').value = '';
-  showToast('আপনার রিপোর্ট লাইভ অ্যাডমিন প্যানেলে পাঠানো হয়েছে!', 'success');
+  const btn = document.getElementById('btnSendReport');
+  btn.disabled = true;
+  try {
+    const repId = 'REP-' + Date.now();
+    const payload = {
+      repId,
+      volId: VOL.volId,
+      volName: VOL.name,
+      upazila: VOL.upazila,
+      type: document.getElementById('repType').value,
+      message: document.getElementById('repMsg').value.trim(),
+      createdAt: new Date().toLocaleString('bn-BD')
+    };
+    await dbSet(`volunteer_reports/${SELECTED_YEAR}/${repId}`, payload);
+    document.getElementById('repMsg').value = '';
+    showToast('আপনার রিপোর্ট লাইভ অ্যাডমিন প্যানেলে পাঠানো হয়েছে!', 'success');
+  } catch (err) {
+    showToast(friendlyError(err, 'রিপোর্ট পাঠানো যায়নি, আবার চেষ্টা করুন'), 'error');
+  } finally {
+    btn.disabled = false;
+  }
 }
 
 function renderMyReports() {
@@ -1885,10 +1936,10 @@ function renderMyReports() {
   const list = Object.values(REPORTS || {}).filter(r => r.volId === VOL.volId);
   const box = document.getElementById('myReportsBox');
   if (!list.length) {
-    box.innerHTML = '<p class="text-muted">কোনো রিপোর্ট পাঠানো হয়নি।</p>';
+    box.innerHTML = '<p class="text-muted">কোনো রিপোর্ট পাঠানো হয়নি।</p>';
     return;
   }
-  box.innerHTML = list.reverse().map(r => `
+  box.innerHTML = [...list].reverse().map(r => `
     <div class="list-item">
       <div class="list-head">
         <strong>${esc(r.type)}</strong>
@@ -1905,7 +1956,8 @@ function renderMyReports() {
 document.addEventListener('DOMContentLoaded', async () => {
   populateDistricts();
 
-  const savedVolId = localStorage.getItem('mf_logged_vol');
+  let savedVolId = null;
+  try { savedVolId = localStorage.getItem('mf_logged_vol'); } catch (e) {}
   if (savedVolId) {
     try {
       const v = await dbGet('volunteers/' + savedVolId);
@@ -1913,7 +1965,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         VOL = v;
         enterApp();
       } else {
-        localStorage.removeItem('mf_logged_vol');
+        try { localStorage.removeItem('mf_logged_vol'); } catch (e) {}
       }
     } catch (e) {}
   }
